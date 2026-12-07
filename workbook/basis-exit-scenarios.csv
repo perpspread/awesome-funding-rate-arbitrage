@@ -1,0 +1,15 @@
+PerpSpread Exit Basis Sensitivity Matrix (-25 / -10 / 0 / +10 / +25 bps Scenario Audit)
+Linked to Row 4 Flagship Pair on 7Venue_Carry_Audit | Negative bps = Adverse Exit Basis Cost; Positive bps = Favorable Convergence | https://perpspread.com/funding-rate-calendar
+Reference Pair,Ref Notional ($/Leg),Ref Leverage (x),Ref Total Margin ($),Base Friction ($),Base Net Hourly ($/hr),Base 7D Gross Carry ($)
+='7Venue_Carry_Audit'!A4,='7Venue_Carry_Audit'!B4,='7Venue_Carry_Audit'!C4,"=IF(C4>0,2*B4/C4,0)",='7Venue_Carry_Audit'!R4,='7Venue_Carry_Audit'!U4,=F4*168
+
+Exit Basis Scenario,Exit Basis Change (bps),Exit Basis PnL ($),Effective Friction Hurdle ($),Adjusted Breakeven Hours,7D Scenario Net Carry ($),7D Scenario Net ROE (%)
+Adverse Exit Basis (-25 bps),-25,=$B$4*(B7/10000),"=MAX(0,$E$4-C7)","=IF(AND(ISNUMBER($F$4),ISNUMBER(D7),$F$4>0),D7/$F$4,""N/A"")",=$G$4-$E$4+C7,"=IF(AND(ISNUMBER($D$4),ISNUMBER(F7),$D$4>0),F7/$D$4,""N/A"")"
+Mildly Adverse Exit Basis (-10 bps),-10,=$B$4*(B8/10000),"=MAX(0,$E$4-C8)","=IF(AND(ISNUMBER($F$4),ISNUMBER(D8),$F$4>0),D8/$F$4,""N/A"")",=$G$4-$E$4+C8,"=IF(AND(ISNUMBER($D$4),ISNUMBER(F8),$D$4>0),F8/$D$4,""N/A"")"
+Flat Exit Basis (0 bps Baseline),0,=$B$4*(B9/10000),"=MAX(0,$E$4-C9)","=IF(AND(ISNUMBER($F$4),ISNUMBER(D9),$F$4>0),D9/$F$4,""N/A"")",=$G$4-$E$4+C9,"=IF(AND(ISNUMBER($D$4),ISNUMBER(F9),$D$4>0),F9/$D$4,""N/A"")"
+Favorable Exit Convergence (+10 bps),10,=$B$4*(B10/10000),"=MAX(0,$E$4-C10)","=IF(AND(ISNUMBER($F$4),ISNUMBER(D10),$F$4>0),D10/$F$4,""N/A"")",=$G$4-$E$4+C10,"=IF(AND(ISNUMBER($D$4),ISNUMBER(F10),$D$4>0),F10/$D$4,""N/A"")"
+Strong Exit Convergence (+25 bps),25,=$B$4*(B11/10000),"=MAX(0,$E$4-C11)","=IF(AND(ISNUMBER($F$4),ISNUMBER(D11),$F$4>0),D11/$F$4,""N/A"")",=$G$4-$E$4+C11,"=IF(AND(ISNUMBER($D$4),ISNUMBER(F11),$D$4>0),F11/$D$4,""N/A"")"
+SCENARIO RANGE (MIN / MAX),Range: -25 to +25 bps,Sensitivity,Worst / Best,"=IF(COUNT(E7:E11)>0,MAX(E7:E11),""N/A"")","=IF(COUNT(F7:F11)>0,MIN(F7:F11),""N/A"")","=IF(COUNT(G7:G11)>0,MAX(G7:G11),""N/A"")"
+
+Attribution: PerpSpread Funding Rate Calendar & Methodology — https://perpspread.com/funding-rate-calendar | https://perpspread.com/methodology
+Audit Note: Basis risk often exceeds several days of funding carry. Always verify exit orderbook depth and spread stability before sizing capital.

@@ -1,0 +1,13 @@
+PerpSpread 7-Venue Neutral Standard VIP 0 Fee & Settlement Schedule
+Neutral VIP 0 Baseline (Opt-In Rebates Excluded by Default) | https://perpspread.com/funding-rate-calendar | https://perpspread.com/methodology
+Venue,VIP 0 Maker (bps),VIP 0 Taker (bps),Default Interval (h),Baseline Maint. Margin (%),4h Interval Option,Neutral VIP 0 Baseline & Methodology Notes
+Binance,2,5,8,0.005,Yes (selected pairs),Standard VIP 0 USD-M perpetual tier; opt-in rebates excluded by default (0%).
+Bybit,2,5.5,8,0.005,Yes (selected pairs),Standard Non-VIP Linear USDT perpetual tier; 8h default (4h/1h on select alts).
+OKX,2,5,8,0.005,Yes (selected pairs),Standard Regular Tier 1 USDT-M perpetual; any affiliate rebate is strictly opt-in (0% default).
+Bitget,2,6,8,0.005,Yes (selected pairs),Standard VIP 0 USDT-M futures tier; 8h default (4h on select contracts).
+Gate,2,5,8,0.005,Yes (selected pairs),Standard VIP 0 USDT perpetual futures tier; 8h default (4h on select pairs).
+Hyperliquid,1.5,4.5,1,0.01,No (1h native),Base Tier 0 on-chain CLOB perpetuals; continuous 1h funding settlement.
+dYdX,1,5,1,0.03,No (1h native),dYdX v4 Tier 1 base schedule; continuous 1h settlement; baseline MMR varies by market.
+7-VENUE BENCHMARK,=AVERAGE(B4:B10),=AVERAGE(C4:C10),1h / 4h / 8h,=MAX(E4:E10),CEX 4h Supported,Used dynamically by INDEX/MATCH formulas on 7Venue_Carry_Audit.
+
+Attribution: PerpSpread — https://perpspread.com/funding-rate-calendar | Methodology: https://perpspread.com/methodology
