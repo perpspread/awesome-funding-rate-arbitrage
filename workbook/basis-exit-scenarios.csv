@@ -1,7 +1,7 @@
 PerpSpread Exit Basis Sensitivity Matrix (-25 / -10 / 0 / +10 / +25 bps Scenario Audit)
 Linked to Row 4 Flagship Pair on 7Venue_Carry_Audit | Negative bps = Adverse Exit Basis Cost; Positive bps = Favorable Convergence | https://perpspread.com/funding-rate-calendar
 Reference Pair,Ref Notional ($/Leg),Ref Leverage (x),Ref Total Margin ($),Base Friction ($),Base Net Hourly ($/hr),Base 7D Gross Carry ($)
-='7Venue_Carry_Audit'!A4,='7Venue_Carry_Audit'!B4,='7Venue_Carry_Audit'!C4,"=IF(C4>0,2*B4/C4,0)",='7Venue_Carry_Audit'!R4,='7Venue_Carry_Audit'!U4,=F4*168
+='7Venue_Carry_Audit'!A4,='7Venue_Carry_Audit'!B4,='7Venue_Carry_Audit'!C4,"=IF(AND(B4>0,C4>0),2*B4/C4,0)",='7Venue_Carry_Audit'!R4,='7Venue_Carry_Audit'!U4,=F4*168
 
 Exit Basis Scenario,Exit Basis Change (bps),Exit Basis PnL ($),Effective Friction Hurdle ($),Adjusted Breakeven Hours,7D Scenario Net Carry ($),7D Scenario Net ROE (%)
 Adverse Exit Basis (-25 bps),-25,=$B$4*(B7/10000),"=MAX(0,$E$4-C7)","=IF(AND(ISNUMBER($F$4),ISNUMBER(D7),$F$4>0),D7/$F$4,""N/A"")",=$G$4-$E$4+C7,"=IF(AND(ISNUMBER($D$4),ISNUMBER(F7),$D$4>0),F7/$D$4,""N/A"")"
