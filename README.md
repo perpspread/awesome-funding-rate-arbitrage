@@ -32,13 +32,19 @@ Open, daily-updated perpetual futures funding-rate carry dataset, live Google Sh
 ## Live Google Sheets & Python One-Liners (Auto-Updated Daily at 08:00 UTC)
 
 ### 1. Google Sheets (Zero-Setup Live Refresh)
-Open a blank sheet (`sheets.new`) and paste into cell `A1` for the full qualifying 7-venue funding spread table:
+Open a blank sheet (`sheets.new`) and paste into cell `A1` for the mega-cap benchmark table (`BTC`, `ETH`, `SOL`, `HYPE`, `XRP`, `BNB`, `SUI`, `DOGE`):
+
+```excel
+=IMPORTDATA("https://raw.githubusercontent.com/perpspread/awesome-funding-rate-arbitrage/main/data/major-benchmarks.csv")
+```
+
+Paste into a second tab (`A1`) for the full qualifying 7-venue funding spread table:
 
 ```excel
 =IMPORTDATA("https://raw.githubusercontent.com/perpspread/awesome-funding-rate-arbitrage/main/data/latest-funding-spreads.csv")
 ```
 
-Paste into a second tab (`A1`) for the 7-venue market pulse & settlement cadence summary:
+Paste into a third tab (`A1`) for the 7-venue volume & settlement cadence summary:
 
 ```excel
 =IMPORTDATA("https://raw.githubusercontent.com/perpspread/awesome-funding-rate-arbitrage/main/data/latest-venue-pulse.csv")
@@ -61,44 +67,59 @@ Rolling monthly historical daily snapshots are archived openly under [`data/dail
 ## Live Daily Snapshot
 
 <!-- AUTO-SNAPSHOT:START -->
-> **Last Automated Snapshot (UTC)**: `2026-12-07T07:55:27.733Z` · **Fee Baseline**: Standard VIP 0 (0% rebate default) · **Reference Size**: $10,000 total ($5,000/leg)
-> **Market Pulse**: 648 cross-venue symbols (3144 legs) · 67.7% positive funding · BTC avg `-7.17%` · ETH avg `-2.02%` · SOL avg `-7.11%` · Liquid executable pairs: **75** (median APR `21.11%`, median breakeven `5.5d`)
+> **Last Automated Snapshot (UTC)**: `2026-12-07T08:18:33.152Z` · **Fee Baseline**: Standard VIP 0 (0% rebate default) · **Reference Size**: $10,000 total ($5,000/leg)
+> **Market Pulse**: 640 cross-venue symbols (3117 legs) · 69.6% positive funding · BTC avg `-10.66%` · ETH avg `-2.05%` · SOL avg `-5.48%` · Liquid executable pairs: **79** (median APR `29.98%`, median breakeven `3.8d`)
 
-### Today's Top 15 Executable 7-Venue Spreads (Standard VIP 0)
+### 1. Major Liquid Benchmarks (BTC, ETH, SOL & Mega-Cap Perpetuals)
 
-_Pre-screen scenario table filtered to pairs clearing Standard VIP 0 taker + estimated slippage friction (`min 24h leg volume >= $1M`, `yieldWithheld = false`). Live funding rates and orderbook depth change continuously — verify L2 depth & isolated margin cushion on PerpSpread before sizing capital._
+_Deep-book benchmark pairs evaluated on neutral Standard VIP 0 taker fees + estimated L2 slippage. Live spread APRs on mega-caps are typically modest (`10%–30%`) and serve as the institutional baseline before evaluating mid-cap opportunities. Full CSV: [`data/major-benchmarks.csv`](data/major-benchmarks.csv)._
 
-| # | Symbol | Long → Short | Cadence | Spread APR | 8h Spread | Friction (Leg) | Est. Breakeven | 7D Scenario ($10k) | Min 24h Leg Vol |
-|---:|---|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | [**MSTU**](https://perpspread.com/funding/mstu) | OKX → Bitget | 8h / 8h | 953.3% | 87.1 bps | 30 bps | 2.8h | $899.16 | $5.4M |
-| 2 | [**KORU**](https://perpspread.com/funding/koru) | Bitget → Gate.io | 8h / 8h | 714.7% | 65.3 bps | 30 bps | 3.7h | $670.35 | $7.6M |
-| 3 | [**STRK**](https://perpspread.com/funding/strk) | Hyperliquid → Bybit | 1h / 4h* | 513.6% | 46.9 bps | 24 bps | 4.1h | $480.47 | $63.4M |
-| 4 | [**BULLA**](https://perpspread.com/funding/bulla) | Aster → Gate.io | 1h / 1h | 361.6% | 33.0 bps | 37 bps | 9.0h | $328.29 | $1.4M |
-| 5 | [**XEC**](https://perpspread.com/funding/xec) | Binance → Bybit | 4h / 1h* | 338.5% | 30.9 bps | 29 bps | 7.5h | $310.05 | $10.0M |
-| 6 | [**SAPIEN**](https://perpspread.com/funding/sapien) | Bybit → Bitget | 4h / 4h | 333.0% | 30.4 bps | 43 bps | 11.3h | $297.85 | $1.2M |
-| 7 | [**CKB**](https://perpspread.com/funding/ckb) | Bybit → Bitget | 8h / 8h | 248.1% | 22.7 bps | 31 bps | 10.9h | $222.39 | $14.4M |
-| 8 | [**ARX**](https://perpspread.com/funding/arx) | Bybit → OKX | 4h / 4h | 237.0% | 21.6 bps | 41 bps | 15.2h | $206.78 | $1.8M |
-| 9 | [**ERA**](https://perpspread.com/funding/era) | Bybit → Gate.io | 4h / 4h | 228.5% | 20.9 bps | 41 bps | 15.7h | $198.58 | $3.3M |
-| 10 | [**WLFI**](https://perpspread.com/funding/wlfi) | Hyperliquid → Binance | 1h / 4h* | 170.8% | 15.6 bps | 27 bps | 13.9h | $150.25 | $5.2M |
-| 11 | [**AZTEC**](https://perpspread.com/funding/aztec) | OKX → Hyperliquid | 4h / 1h* | 154.5% | 14.1 bps | 39 bps | 22.1h | $128.69 | $3.3M |
-| 12 | [**ESPORTS**](https://perpspread.com/funding/esports) | Bybit → Binance | 4h / 4h | 134.4% | 12.3 bps | 29 bps | 18.9h | $114.36 | $16.2M |
-| 13 | [**POWER**](https://perpspread.com/funding/power) | Bitget → Binance | 4h / 4h | 130.9% | 11.9 bps | 26 bps | 17.4h | $112.51 | $63.2M |
-| 14 | [**FIGHT**](https://perpspread.com/funding/fight) | Bybit → Binance | 4h / 4h | 129.9% | 11.9 bps | 29 bps | 19.6h | $110.03 | $14.5M |
-| 15 | [**G**](https://perpspread.com/funding/g) | Gate.io → Bitget | 4h / 4h | 122.4% | 11.2 bps | 42 bps | 30.1h | $96.39 | $1.5M |
+| Symbol | Long → Short | Cadence | Spread APR | 24h Avg APR | Entry Basis | Est. Slippage | VIP 0 Breakeven | Min 24h Leg Vol | Quality |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| [**BTC**](https://perpspread.com/funding/btc) | Bybit → Hyperliquid | 8h / 1h* | 15.1% | 18.1% | 0.039% | 2 bps | 5.8d | $4.54B | `solid` |
+| [**ETH**](https://perpspread.com/funding/eth) | Gate.io → Hyperliquid | 8h / 1h* | 26.3% | 16.2% | 0.003% | 2 bps | 3.2d | $1.14B | `solid` |
+| [**SOL**](https://perpspread.com/funding/sol) | Gate.io → Bybit | 8h / 8h | 19.1% | 18.7% | -0.024% | 2 bps | 4.8d | $542.7M | `solid` |
+| [**HYPE**](https://perpspread.com/funding/hype) | Bybit → Hyperliquid | 8h / 1h* | 14.7% | 16.5% | -0.008% | 2 bps | 6.0d | $171.1M | `solid` |
+| [**XRP**](https://perpspread.com/funding/xrp) | Hyperliquid → Bybit | 1h / 8h* | 19.5% | 11.4% | 0.013% | 2 bps | 4.5d | $47.9M | `solid` |
+| [**BNB**](https://perpspread.com/funding/bnb) | Bybit → Gate.io | 8h / 8h | 23.8% | 14.0% | 0.037% | 2 bps | 3.8d | $29.5M | `solid` |
+| [**SUI**](https://perpspread.com/funding/sui) | Gate.io → Hyperliquid | 8h / 1h* | 19.3% | 17.8% | -0.005% | 4 bps | 5.1d | $10.2M | `solid` |
+| [**DOGE**](https://perpspread.com/funding/doge) | Hyperliquid → Aster | 1h / 8h* | 17.3% | 19.5% | 0.088% | 4 bps | 5.0d | $8.4M | `solid` |
 
-_`*` Cross-cadence pair (long and short legs settle on different funding intervals). Full qualifying dataset (up to 60 pairs): [`data/latest-funding-spreads.csv`](data/latest-funding-spreads.csv)._
+### 2. Top 15 Executable Liquid Spreads (Min 24h Leg Vol >= $5M, Sorted by Liquidity Depth)
 
-### 7-Venue Settlement Schedule & Live Market Pulse
+_Filtered to pairs clearing Standard VIP 0 taker + estimated L2 slippage friction (`yieldWithheld = false`) and ranked by **minimum 24h leg volume** first so deep-liquidity pairs appear ahead of thin tail spikes. Live funding rates and depth change continuously — verify L2 orderbook capacity & isolated margin cushion on PerpSpread before sizing capital._
 
-| Venue | Type | Contracts | Median APR | Positive Legs | 24h Volume | Open Interest | Dominant Cadence | Major 8h Cliffs (UTC) |
-|---|---|---:|---:|---:|---:|---:|---|---|
-| **OKX** | CEX | 337 | 0.00% | 49.6% | $24.86B | $4.12B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
-| **Binance** | CEX | 588 | 10.95% | 70.9% | $49.39B | $441.2M | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
-| **Bybit** | CEX | 544 | 10.95% | 65.6% | $12.44B | $7.43B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
-| **Bitget** | CEX | 517 | 10.95% | 73.5% | $6.66B | $4.79B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
-| **Gate.io** | CEX | 542 | 10.95% | 72.1% | $12.97B | $3.99B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
-| **Hyperliquid** | DEX | 178 | 10.95% | 60.1% | $7.07B | $6.04B | 1h | Hourly (every :00 UTC) |
-| **Aster** | DEX | 438 | 10.95% | 70.3% | $1.19B | $6.7M | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
+| # | Symbol | Long → Short | Cadence | Min 24h Leg Vol | Spread APR | Friction (Leg) | Est. Breakeven | 7D Scenario ($10k) |
+|---:|---|---|---|---:|---:|---:|---:|---:|
+| 1 | [**PEPE**](https://perpspread.com/funding/pepe) | Gate.io → Bitget | 8h / 8h | **$48.9M** | 99.9% | 26 bps | 22.8h | $82.79 |
+| 2 | [**POWER**](https://perpspread.com/funding/power) | Gate.io → Binance | 8h / 4h* | **$45.3M** | 139.6% | 24 bps | 15.1h | $121.89 |
+| 3 | [**WLFI**](https://perpspread.com/funding/wlfi) | OKX → Bybit | 4h / 4h | **$18.0M** | 172.7% | 29 bps | 14.7h | $151.09 |
+| 4 | [**EVAA**](https://perpspread.com/funding/evaa) | Gate.io → Bitget | 2h / 1h* | **$16.4M** | 403.4% | 30 bps | 6.5h | $371.86 |
+| 5 | [**ESPORTS**](https://perpspread.com/funding/esports) | Bybit → Binance | 4h / 4h | **$16.2M** | 121.8% | 29 bps | 20.9h | $102.31 |
+| 6 | [**FIGHT**](https://perpspread.com/funding/fight) | Bybit → Binance | 4h / 4h | **$14.1M** | 139.5% | 29 bps | 18.2h | $119.28 |
+| 7 | [**CKB**](https://perpspread.com/funding/ckb) | Bybit → Bitget | 8h / 8h | **$14.0M** | 195.6% | 31 bps | 13.9h | $172.09 |
+| 8 | [**TRUMP**](https://perpspread.com/funding/trump) | OKX → Gate.io | 4h / 4h | **$12.8M** | 62.7% | 28 bps | 39.1h | $46.15 |
+| 9 | [**ICNT**](https://perpspread.com/funding/icnt) | Binance → Bybit | 4h / 4h | **$11.5M** | 111.4% | 29 bps | 22.8h | $92.31 |
+| 10 | [**BTW**](https://perpspread.com/funding/btw) | OKX → Gate.io | 4h / 4h | **$10.9M** | 69.8% | 28 bps | 35.2h | $52.91 |
+| 11 | [**XEC**](https://perpspread.com/funding/xec) | Binance → Bybit | 4h / 1h* | **$10.0M** | 487.9% | 29 bps | 5.2h | $453.34 |
+| 12 | [**DOT**](https://perpspread.com/funding/dot) | Bybit → Binance | 8h / 8h | **$8.1M** | 44.8% | 29 bps | 56.7h | $28.47 |
+| 13 | [**ALGO**](https://perpspread.com/funding/algo) | OKX → Hyperliquid | 8h / 1h* | **$6.6M** | 96.0% | 27 bps | 24.6h | $78.52 |
+| 14 | [**WOO**](https://perpspread.com/funding/woo) | Binance → Bybit | 8h / 8h | **$5.5M** | 217.0% | 29 bps | 11.7h | $193.55 |
+| 15 | [**MSTU**](https://perpspread.com/funding/mstu) | OKX → Bitget | 8h / 8h | **$5.5M** | 934.4% | 30 bps | 2.8h | $881.04 |
+
+_`*` Cross-cadence pair (long and short legs settle on different funding intervals). Full qualifying dataset (`>= $1M` leg volume): [`data/latest-funding-spreads.csv`](data/latest-funding-spreads.csv)._
+
+### 3. 7-Venue Settlement Schedule & Live Market Pulse
+
+| Venue | Type | Active Contracts | Median APR | Positive Legs | 24h Volume | Dominant Cadence | Major 8h Cliffs (UTC) |
+|---|---|---:|---:|---:|---:|---|---|
+| **OKX** | CEX | 336 | 2.38% | 51.8% | $24.87B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
+| **Binance** | CEX | 586 | 10.95% | 72.5% | $48.82B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
+| **Bybit** | CEX | 534 | 10.95% | 67.8% | $12.33B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
+| **Bitget** | CEX | 510 | 10.95% | 73.3% | $6.57B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
+| **Gate.io** | CEX | 538 | 10.95% | 76.0% | $12.76B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
+| **Hyperliquid** | DEX | 178 | 10.95% | 66.3% | $7.09B | 1h | Hourly (every :00 UTC) |
+| **Aster** | DEX | 435 | 10.95% | 70.3% | $1.19B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
 <!-- AUTO-SNAPSHOT:END -->
 
 ---
@@ -125,6 +146,7 @@ All scripts under [`examples/`](examples/) run out of the box with zero API keys
 
 | Script | Language | Purpose |
 |---|---|---|
+| [`examples/quickstart_funding_audit.ipynb`](examples/quickstart_funding_audit.ipynb) | Jupyter Notebook (Python) | 1-click quant & Kaggle notebook loading live CSVs, screening `>=$5M` liquid pairs, and modeling `±25 bps` exit-basis sensitivity |
 | [`examples/analyze_spreads.py`](examples/analyze_spreads.py) | Python 3 (stdlib) | Reads live `latest-funding-spreads.csv` and screens same-cadence pairs with `>=$5M` leg volume and `<=48h` VIP 0 breakeven |
 | [`examples/fetch_mcp.ts`](examples/fetch_mcp.ts) | TypeScript (Node 22+) | Lists PerpSpread Streamable HTTP MCP tools and queries live `get_funding_calendar` |
 | [`examples/curl_examples.sh`](examples/curl_examples.sh) | Bash / `curl` | Tests `/api/v1/pulse`, `/api/v1/calendar`, `/api/v1/spreads`, and `/api/mcp` |

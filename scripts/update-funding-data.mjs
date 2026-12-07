@@ -5,16 +5,18 @@
  * Fetches public read-only endpoints:
  *   - https://perpspread.com/api/v1/pulse
  *   - https://perpspread.com/api/v1/calendar
+ *   - https://perpspread.com/api/v1/spreads?symbol=<MAJOR> (BTC, ETH, SOL, HYPE, XRP, BNB, SUI, DOGE)
  *
  * Outputs:
- *   - data/latest-funding-spreads.csv    (Google Sheets =IMPORTDATA ready)
- *   - data/latest-venue-pulse.csv        (7-venue summary & settlement schedule)
+ *   - data/major-benchmarks.csv          (BTC/ETH/SOL & mega-cap liquid benchmarks)
+ *   - data/latest-funding-spreads.csv    (full VIP 0 qualifying spreads, Google Sheets =IMPORTDATA ready)
+ *   - data/latest-venue-pulse.csv        (7-venue volume, contract coverage & settlement schedule)
  *   - data/daily-history/YYYY-MM.csv     (rolling daily open history, deduped per UTC day)
  *   - data/latest-snapshot.json          (compact structured metadata)
  *   - README.md                          (refreshes AUTO-SNAPSHOT block)
  *
  * Fee discipline: neutral Standard VIP 0 baseline (0% rebate default).
- * Framing: live calendar pre-screen / scenario audit only (never "risk-free arbitrage").
+ * Framing: live pre-screen / scenario audit only (never "risk-free arbitrage").
  */
 
 import fs from "node:fs";
@@ -29,6 +31,8 @@ const README_PATH = path.join(ROOT, "README.md");
 
 const PULSE_URL = "https://perpspread.com/api/v1/pulse";
 const CALENDAR_URL = "https://perpspread.com/api/v1/calendar";
+const SPREAD_SYMBOL_URL = "https://perpspread.com/api/v1/spreads?symbol=";
+const MAJOR_SYMBOLS = ["BTC", "ETH", "SOL", "HYPE", "XRP", "BNB", "SUI", "DOGE"];
 
 const VENUE_DISPLAY = {
   binance: "Binance",
@@ -77,7 +81,7 @@ async function fetchJson(url) {
     const res = await fetch(url, {
       signal: controller.signal,
       headers: {
-        "User-Agent": "perpspread-open-dataset-bot/1.0 (+https://github.com/perpspread/awesome-funding-rate-arbitrage)",
+        "User-Agent": "perpspread-open-dataset-bot/1.1 (+https://github.com/perpspread/awesome-funding-rate-arbitrage)",
         Accept: "application/json",
       },
     });
@@ -90,9 +94,71 @@ async function fetchJson(url) {
   }
 }
 
+async function fetchMajorBenchmarks() {
+  const results = await Promise.all(
+    MAJOR_SYMBOLS.map(async (sym) => {
+      try {
+        const res = await fetchJson(`${SPREAD_SYMBOL_URL}${sym}`);
+        const row = res?.data?.[0];
+        return row && row.symbol ? row : null;
+      } catch {
+        return null;
+      }
+    })
+  );
+  return results.filter(Boolean);
+}
+
 function cleanAuditUrl(symbol) {
   const safe = String(symbol || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
   return safe ? `https://perpspread.com/funding/${safe}` : "https://perpspread.com/funding-rate-calendar";
+}
+
+function buildMajorsCsv(snapshotAt, majors) {
+  const header = [
+    "snapshot_utc",
+    "symbol",
+    "long_venue",
+    "short_venue",
+    "long_apr_pct",
+    "short_apr_pct",
+    "spread_apr_pct",
+    "avg_apr_24h_pct",
+    "long_interval_h",
+    "short_interval_h",
+    "same_interval",
+    "entry_basis_pct",
+    "est_slippage_bps",
+    "breakeven_days",
+    "min_vol_24h_usd",
+    "quality_tag",
+    "audit_url",
+  ];
+  const rows = [toCsvRow(header)];
+  for (const m of majors) {
+    rows.push(
+      toCsvRow([
+        snapshotAt,
+        m.symbol,
+        venueLabel(m.longExchange),
+        venueLabel(m.shortExchange),
+        fmtNum(m.longAprPct, 2),
+        fmtNum(m.shortAprPct, 2),
+        fmtNum(m.spreadAprPct, 2),
+        fmtNum(m.avgApr24hPct, 2),
+        m.longIntervalHours,
+        m.shortIntervalHours,
+        Boolean(m.sameInterval),
+        fmtNum(m.entryBasisPct, 4),
+        fmtNum(m.estSlippageBps, 1),
+        fmtNum(m.breakevenDays, 2),
+        Math.round(m.minVolume24hUsd || 0),
+        m.qualityTag || "",
+        cleanAuditUrl(m.symbol),
+      ])
+    );
+  }
+  return rows.join("\n") + "\n";
 }
 
 function buildSpreadCsvRows(snapshotAt, opportunities) {
@@ -155,12 +221,11 @@ function buildVenuePulseCsv(snapshotAt, pulseVenues, calendarVenues) {
     "snapshot_utc",
     "venue",
     "venue_type",
-    "contracts_tracked",
+    "active_contracts",
     "median_apr_pct",
     "winsorized_avg_apr_pct",
     "positive_funding_pct",
     "volume_24h_usd",
-    "open_interest_usd",
     "dominant_cadence_h",
     "earliest_next_print_utc",
     "status",
@@ -179,7 +244,6 @@ function buildVenuePulseCsv(snapshotAt, pulseVenues, calendarVenues) {
         fmtNum(v.winsorizedAvgAprPct, 2),
         fmtNum(v.positivePct, 1),
         Math.round(v.totalVolume24hUsd || 0),
-        Math.round(v.totalOpenInterestUsd || 0),
         cv.dominantCadenceHours ?? "",
         cv.earliestNextPrintUtc || "",
         cv.status || "ok",
@@ -190,8 +254,8 @@ function buildVenuePulseCsv(snapshotAt, pulseVenues, calendarVenues) {
 }
 
 function updateMonthlyHistory(snapshotAt, opportunities) {
-  const dateUtc = snapshotAt.slice(0, 10); // YYYY-MM-DD
-  const monthKey = snapshotAt.slice(0, 7); // YYYY-MM
+  const dateUtc = snapshotAt.slice(0, 10);
+  const monthKey = snapshotAt.slice(0, 7);
   const historyFile = path.join(HISTORY_DIR, `${monthKey}.csv`);
   const header = [
     "date_utc",
@@ -213,7 +277,6 @@ function updateMonthlyHistory(snapshotAt, opportunities) {
   let existingLines = [];
   if (fs.existsSync(historyFile)) {
     const raw = fs.readFileSync(historyFile, "utf8").trim().split(/\r?\n/);
-    // Keep all rows from other UTC dates so repeated runs on the same day stay idempotent
     existingLines = raw.slice(1).filter((line) => line && !line.startsWith(`${dateUtc},`));
   }
 
@@ -241,41 +304,70 @@ function updateMonthlyHistory(snapshotAt, opportunities) {
   return `data/daily-history/${monthKey}.csv`;
 }
 
-function renderAutoSnapshotMarkdown(snapshotAt, pulse, calendar, opportunities) {
+function renderAutoSnapshotMarkdown(snapshotAt, pulse, calendar, majors, liquidTop15, minVolFloorLabel) {
   const mp = pulse.marketPulse || {};
   const ls = pulse.liquidSummary || {};
-  const top15 = opportunities.slice(0, 15);
   const calByEx = new Map((calendar.venues || []).map((v) => [String(v.exchange).toLowerCase(), v]));
 
   const lines = [];
-  lines.push(`> **Last Automated Snapshot (UTC)**: \`${snapshotAt}\` · **Fee Baseline**: Standard VIP 0 (0% rebate default) · **Reference Size**: $10,000 total ($5,000/leg)`);
-  lines.push(`> **Market Pulse**: ${mp.totalSymbolsMatched ?? "N/A"} cross-venue symbols (${mp.totalLegs ?? "N/A"} legs) · ${fmtNum(mp.positivePct, 1)}% positive funding · BTC avg \`${fmtNum(mp.btcAvgAprPct, 2)}%\` · ETH avg \`${fmtNum(mp.ethAvgAprPct, 2)}%\` · SOL avg \`${fmtNum(mp.solAvgAprPct, 2)}%\` · Liquid executable pairs: **${ls.executablePairs ?? "N/A"}** (median APR \`${fmtNum(ls.medianExecutableAprPct, 2)}%\`, median breakeven \`${fmtNum(ls.medianExecutableBreakevenDays, 1)}d\`)`);
+  lines.push(
+    `> **Last Automated Snapshot (UTC)**: \`${snapshotAt}\` · **Fee Baseline**: Standard VIP 0 (0% rebate default) · **Reference Size**: $10,000 total ($5,000/leg)`
+  );
+  lines.push(
+    `> **Market Pulse**: ${mp.totalSymbolsMatched ?? "N/A"} cross-venue symbols (${mp.totalLegs ?? "N/A"} legs) · ${fmtNum(mp.positivePct, 1)}% positive funding · BTC avg \`${fmtNum(mp.btcAvgAprPct, 2)}%\` · ETH avg \`${fmtNum(mp.ethAvgAprPct, 2)}%\` · SOL avg \`${fmtNum(mp.solAvgAprPct, 2)}%\` · Liquid executable pairs: **${ls.executablePairs ?? "N/A"}** (median APR \`${fmtNum(ls.medianExecutableAprPct, 2)}%\`, median breakeven \`${fmtNum(ls.medianExecutableBreakevenDays, 1)}d\`)`
+  );
   lines.push("");
-  lines.push("### Today's Top 15 Executable 7-Venue Spreads (Standard VIP 0)");
-  lines.push("");
-  lines.push("_Pre-screen scenario table filtered to pairs clearing Standard VIP 0 taker + estimated slippage friction (`min 24h leg volume >= $1M`, `yieldWithheld = false`). Live funding rates and orderbook depth change continuously — verify L2 depth & isolated margin cushion on PerpSpread before sizing capital._");
-  lines.push("");
-  lines.push("| # | Symbol | Long → Short | Cadence | Spread APR | 8h Spread | Friction (Leg) | Est. Breakeven | 7D Scenario ($10k) | Min 24h Leg Vol |");
-  lines.push("|---:|---|---|---|---:|---:|---:|---:|---:|---:|");
 
-  top15.forEach((o, idx) => {
+  // Section 1: Major Liquid Benchmarks FIRST (institutional, anti-hype)
+  lines.push("### 1. Major Liquid Benchmarks (BTC, ETH, SOL & Mega-Cap Perpetuals)");
+  lines.push("");
+  lines.push(
+    "_Deep-book benchmark pairs evaluated on neutral Standard VIP 0 taker fees + estimated L2 slippage. Live spread APRs on mega-caps are typically modest (`10%–30%`) and serve as the institutional baseline before evaluating mid-cap opportunities. Full CSV: [`data/major-benchmarks.csv`](data/major-benchmarks.csv)._"
+  );
+  lines.push("");
+  lines.push("| Symbol | Long → Short | Cadence | Spread APR | 24h Avg APR | Entry Basis | Est. Slippage | VIP 0 Breakeven | Min 24h Leg Vol | Quality |");
+  lines.push("|---|---|---|---:|---:|---:|---:|---:|---:|---|");
+
+  for (const m of majors) {
+    const url = cleanAuditUrl(m.symbol);
+    const cadence = m.sameInterval
+      ? `${m.longIntervalHours}h / ${m.shortIntervalHours}h`
+      : `${m.longIntervalHours}h / ${m.shortIntervalHours}h*`;
+    lines.push(
+      `| [**${m.symbol}**](${url}) | ${venueLabel(m.longExchange)} → ${venueLabel(m.shortExchange)} | ${cadence} | ${fmtNum(m.spreadAprPct, 1)}% | ${fmtNum(m.avgApr24hPct, 1)}% | ${fmtNum(m.entryBasisPct, 3)}% | ${fmtNum(m.estSlippageBps, 0)} bps | ${fmtNum(m.breakevenDays, 1)}d | ${fmtUsdCompact(m.minVolume24hUsd)} | \`${m.qualityTag || "solid"}\` |`
+    );
+  }
+
+  lines.push("");
+  lines.push(`### 2. Top 15 Executable Liquid Spreads (${minVolFloorLabel}, Sorted by Liquidity Depth)`);
+  lines.push("");
+  lines.push(
+    "_Filtered to pairs clearing Standard VIP 0 taker + estimated L2 slippage friction (`yieldWithheld = false`) and ranked by **minimum 24h leg volume** first so deep-liquidity pairs appear ahead of thin tail spikes. Live funding rates and depth change continuously — verify L2 orderbook capacity & isolated margin cushion on PerpSpread before sizing capital._"
+  );
+  lines.push("");
+  lines.push("| # | Symbol | Long → Short | Cadence | Min 24h Leg Vol | Spread APR | Friction (Leg) | Est. Breakeven | 7D Scenario ($10k) |");
+  lines.push("|---:|---|---|---|---:|---:|---:|---:|---:|");
+
+  liquidTop15.forEach((o, idx) => {
     const url = cleanAuditUrl(o.symbol);
     const cadence =
       o.longIntervalHours === o.shortIntervalHours
         ? `${o.longIntervalHours}h / ${o.shortIntervalHours}h`
         : `${o.longIntervalHours}h / ${o.shortIntervalHours}h*`;
     lines.push(
-      `| ${idx + 1} | [**${o.symbol}**](${url}) | ${venueLabel(o.longExchange)} → ${venueLabel(o.shortExchange)} | ${cadence} | ${fmtNum(o.spreadAprPct, 1)}% | ${fmtNum(o.spread8hBps, 1)} bps | ${fmtNum(o.totalFrictionBpsLeg, 0)} bps | ${fmtNum(o.breakevenHours, 1)}h | $${fmtNum(o.estNet7dUsd10k, 2)} | ${fmtUsdCompact(o.minVolume24hUsd)} |`
+      `| ${idx + 1} | [**${o.symbol}**](${url}) | ${venueLabel(o.longExchange)} → ${venueLabel(o.shortExchange)} | ${cadence} | **${fmtUsdCompact(o.minVolume24hUsd)}** | ${fmtNum(o.spreadAprPct, 1)}% | ${fmtNum(o.totalFrictionBpsLeg, 0)} bps | ${fmtNum(o.breakevenHours, 1)}h | $${fmtNum(o.estNet7dUsd10k, 2)} |`
     );
   });
 
   lines.push("");
-  lines.push("_`*` Cross-cadence pair (long and short legs settle on different funding intervals). Full qualifying dataset (up to 60 pairs): [`data/latest-funding-spreads.csv`](data/latest-funding-spreads.csv)._");
+  lines.push(
+    "_`*` Cross-cadence pair (long and short legs settle on different funding intervals). Full qualifying dataset (`>= $1M` leg volume): [`data/latest-funding-spreads.csv`](data/latest-funding-spreads.csv)._"
+  );
   lines.push("");
-  lines.push("### 7-Venue Settlement Schedule & Live Market Pulse");
+  lines.push("### 3. 7-Venue Settlement Schedule & Live Market Pulse");
   lines.push("");
-  lines.push("| Venue | Type | Contracts | Median APR | Positive Legs | 24h Volume | Open Interest | Dominant Cadence | Major 8h Cliffs (UTC) |");
-  lines.push("|---|---|---:|---:|---:|---:|---:|---|---|");
+  lines.push("| Venue | Type | Active Contracts | Median APR | Positive Legs | 24h Volume | Dominant Cadence | Major 8h Cliffs (UTC) |");
+  lines.push("|---|---|---:|---:|---:|---:|---|---|");
 
   for (const v of pulse.venues || []) {
     const key = String(v.exchange).toLowerCase();
@@ -283,7 +375,7 @@ function renderAutoSnapshotMarkdown(snapshotAt, pulse, calendar, opportunities) 
     const dom = cv.dominantCadenceHours ? `${cv.dominantCadenceHours}h` : key === "hyperliquid" ? "1h" : "8h";
     const cliffs = key === "hyperliquid" ? "Hourly (every :00 UTC)" : "00:00 / 08:00 / 16:00 (plus 4h/1h contracts)";
     lines.push(
-      `| **${venueLabel(key)}** | ${v.venueType || ""} | ${v.contractCount ?? "N/A"} | ${fmtNum(v.medianAprPct, 2)}% | ${fmtNum(v.positivePct, 1)}% | ${fmtUsdCompact(v.totalVolume24hUsd)} | ${fmtUsdCompact(v.totalOpenInterestUsd)} | ${dom} | ${cliffs} |`
+      `| **${venueLabel(key)}** | ${v.venueType || ""} | ${v.contractCount ?? "N/A"} | ${fmtNum(v.medianAprPct, 2)}% | ${fmtNum(v.positivePct, 1)}% | ${fmtUsdCompact(v.totalVolume24hUsd)} | ${dom} | ${cliffs} |`
     );
   }
 
@@ -300,24 +392,25 @@ function updateReadme(markdownBlock) {
     throw new Error("README.md is missing AUTO-SNAPSHOT markers");
   }
   const updated =
-    current.slice(0, startIdx + startTag.length) +
-    "\n" +
-    markdownBlock +
-    "\n" +
-    current.slice(endIdx);
+    current.slice(0, startIdx + startTag.length) + "\n" + markdownBlock + "\n" + current.slice(endIdx);
   fs.writeFileSync(README_PATH, updated, "utf8");
 }
 
 async function main() {
   fs.mkdirSync(HISTORY_DIR, { recursive: true });
 
-  const [pulse, calendar] = await Promise.all([fetchJson(PULSE_URL), fetchJson(CALENDAR_URL)]);
+  const [pulse, calendar, majors] = await Promise.all([
+    fetchJson(PULSE_URL),
+    fetchJson(CALENDAR_URL),
+    fetchMajorBenchmarks(),
+  ]);
   if (!pulse?.ok) throw new Error("Pulse API did not return ok=true");
   if (!calendar?.ok) throw new Error("Calendar API did not return ok=true");
 
   const snapshotAt = calendar.snapshotAt || pulse.updatedAt || new Date().toISOString();
 
-  // Keep only qualifying pairs that clear VIP 0 friction and are not withheld
+  // Full qualifying pool (>= $1M min 24h leg volume, clears VIP 0 friction, not withheld)
+  // Ordered by liquidity depth (minVolume24hUsd desc) for clean institutional ranking
   const qualifying = (calendar.opportunities || [])
     .filter(
       (o) =>
@@ -329,11 +422,20 @@ async function main() {
         typeof o.estNet7dUsd10k === "number" &&
         o.estNet7dUsd10k > 0
     )
-    .sort((a, b) => b.estNet7dUsd10k - a.estNet7dUsd10k);
+    .sort((a, b) => b.minVolume24hUsd - a.minVolume24hUsd);
 
   if (qualifying.length === 0) {
     throw new Error("No qualifying pairs returned from calendar API; refusing to overwrite CSV with empty data");
   }
+
+  // README Top 15: strictly prefer >= $5M min 24h leg volume; gracefully fall back to >= $2M only if < 8 pairs qualify
+  const ge5m = qualifying.filter((o) => o.minVolume24hUsd >= 5_000_000);
+  const use5m = ge5m.length >= 8;
+  const liquidTop15 = (use5m ? ge5m : qualifying.filter((o) => o.minVolume24hUsd >= 2_000_000)).slice(0, 15);
+  const minVolFloorLabel = use5m ? "Min 24h Leg Vol >= $5M" : "Min 24h Leg Vol >= $2M";
+
+  const majorsCsv = buildMajorsCsv(snapshotAt, majors);
+  fs.writeFileSync(path.join(DATA_DIR, "major-benchmarks.csv"), majorsCsv, "utf8");
 
   const spreadsCsv = buildSpreadCsvRows(snapshotAt, qualifying);
   fs.writeFileSync(path.join(DATA_DIR, "latest-funding-spreads.csv"), spreadsCsv, "utf8");
@@ -347,7 +449,9 @@ async function main() {
     snapshotAt,
     feeTier: calendar.feeTier || "standard_vip_0",
     referenceCapitalUsd: calendar.referenceCapitalUsd || 10000,
+    majorBenchmarksSaved: majors.length,
     qualifyingPairsSaved: qualifying.length,
+    liquidGe5mCount: ge5m.length,
     historyFile: historyRelPath,
     marketPulse: pulse.marketPulse,
     liquidSummary: pulse.liquidSummary,
@@ -357,11 +461,11 @@ async function main() {
   };
   fs.writeFileSync(path.join(DATA_DIR, "latest-snapshot.json"), JSON.stringify(summaryJson, null, 2) + "\n", "utf8");
 
-  const mdBlock = renderAutoSnapshotMarkdown(snapshotAt, pulse, calendar, qualifying);
+  const mdBlock = renderAutoSnapshotMarkdown(snapshotAt, pulse, calendar, majors, liquidTop15, minVolFloorLabel);
   updateReadme(mdBlock);
 
   console.log(
-    `Updated ${qualifying.length} qualifying spreads at ${snapshotAt} -> data/latest-funding-spreads.csv, data/latest-venue-pulse.csv, ${historyRelPath}`
+    `Updated ${majors.length} major benchmarks & ${qualifying.length} qualifying spreads (${ge5m.length} >=$5M) at ${snapshotAt}`
   );
 }
 
