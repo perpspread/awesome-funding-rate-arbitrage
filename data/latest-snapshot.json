@@ -1,34 +1,34 @@
 {
-  "snapshotAt": "2026-12-07T07:53:47.676Z",
+  "snapshotAt": "2026-12-07T07:55:27.733Z",
   "feeTier": "standard_vip_0",
   "referenceCapitalUsd": 10000,
-  "qualifyingPairsSaved": 48,
+  "qualifyingPairsSaved": 49,
   "historyFile": "data/daily-history/2026-12.csv",
   "marketPulse": {
     "totalSymbolsMatched": 648,
     "totalLegs": 3144,
-    "positiveLegs": 2120,
-    "negativeLegs": 981,
-    "positivePct": 67.4,
-    "negativePct": 31.2,
+    "positiveLegs": 2127,
+    "negativeLegs": 972,
+    "positivePct": 67.7,
+    "negativePct": 30.9,
     "medianCexAprPct": 10.95,
     "medianDexAprPct": 10.95,
     "dexMinusCexAprPct": 0,
-    "btcAvgAprPct": -7.19,
+    "btcAvgAprPct": -7.17,
     "ethAvgAprPct": -2.02,
-    "solAvgAprPct": -7.09
+    "solAvgAprPct": -7.11
   },
   "liquidSummary": {
     "minVolFilterUsd": 1000000,
     "totalLiquidPairs": 89,
     "executablePairs": 75,
     "trapOrLowLiqPairs": 14,
-    "medianLiquidAprPct": 25.16,
-    "medianExecutableAprPct": 21.16,
-    "medianExecutableBreakevenDays": 5.56,
+    "medianLiquidAprPct": 25.04,
+    "medianExecutableAprPct": 21.11,
+    "medianExecutableBreakevenDays": 5.55,
     "medianExecutableStreakHours": 1,
     "topExecutableSymbol": "CKB",
-    "topExecutableAprPct": 248.4
+    "topExecutableAprPct": 248.09
   },
   "sourceEndpoints": [
     "https://perpspread.com/api/v1/pulse",
