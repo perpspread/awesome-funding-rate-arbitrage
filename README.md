@@ -4,6 +4,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![90D Backtest: 29,328 Settled Prints](https://img.shields.io/badge/90D%20Backtest-29%2C328%20Settled%20Prints%20(CSV%20%2B%20Parquet)-green.svg)](data/perpspread-90d-majors-settled-funding.parquet)
 [![Fee Baseline: Standard VIP 0](https://img.shields.io/badge/Fee%20Baseline-Standard%20VIP%200%20(0%25%20Rebate)-blue.svg)](https://perpspread.com/methodology)
+[![Open Live Google Sheet (No Login Required)](https://img.shields.io/badge/Google%20Sheets-Open%20Live%20Sheet%20(No%20Login%20Required)%20%E2%86%97-16a34a?logo=googlesheets&logoColor=white)](https://docs.google.com/spreadsheets/d/10GHOKeWZ3bsYpGSHztES9U9n36D-L9MDoMPKcgqIZNc/edit?usp=sharing)
+
+> ### 📊 **[Open Live Google Sheet (No Login Required) ↗](https://docs.google.com/spreadsheets/d/10GHOKeWZ3bsYpGSHztES9U9n36D-L9MDoMPKcgqIZNc/edit?usp=sharing)** &nbsp;|&nbsp; **[Make a Copy ↗](https://docs.google.com/spreadsheets/d/10GHOKeWZ3bsYpGSHztES9U9n36D-L9MDoMPKcgqIZNc/copy)**
+> Instant anonymous read-only access (0 login wall, 0 `#REF!`, synced daily): **5 Tabs · 170 Standard VIP 0 live formulas · daily 7-venue live funding spreads · major liquid benchmarks (`BTC`/`ETH`/`SOL`/`HYPE`/`XRP`/`BNB`/`SUI`/`DOGE`)**.
 
 Open, daily-updated perpetual futures funding-rate carry dataset, **Day-1 90-day real settled historical backtest dataset (`29,328` settled prints in CSV + Snappy Parquet)**, live Google Sheets `=IMPORTDATA` CSV feeds, **170-formula 7-venue carry breakeven workbook**, runnable Python / Jupyter / TypeScript / curl / MCP examples, and curated quant research directory — **100% aligned across all 7 live venues: Binance, OKX, Bybit, Bitget, Gate.io, Hyperliquid, and Aster**.
 
@@ -65,8 +69,10 @@ print(table.num_rows, table.schema.names)  # 29328 rows
 
 ## Live Google Sheets & Python One-Liners (Auto-Updated Daily at 08:00 UTC)
 
-### 1. Google Sheets (Zero-Setup Live Refresh)
-Open a blank sheet (`sheets.new`) and paste into cell `A1` for the mega-cap benchmark table (`BTC`, `ETH`, `SOL`, `HYPE`, `XRP`, `BNB`, `SUI`, `DOGE`):
+### 1. Google Sheets (Instant Live Sheet or `=IMPORTDATA`)
+Open the pre-built, daily-synced 5-tab workbook directly with zero login: **[Open Live Google Sheet (No Login Required) ↗](https://docs.google.com/spreadsheets/d/10GHOKeWZ3bsYpGSHztES9U9n36D-L9MDoMPKcgqIZNc/edit?usp=sharing)** · **[Make a Copy ↗](https://docs.google.com/spreadsheets/d/10GHOKeWZ3bsYpGSHztES9U9n36D-L9MDoMPKcgqIZNc/copy)**
+
+Or open a blank sheet (`sheets.new`) and paste into cell `A1` for the mega-cap benchmark table (`BTC`, `ETH`, `SOL`, `HYPE`, `XRP`, `BNB`, `SUI`, `DOGE`):
 
 ```excel
 =IMPORTDATA("https://raw.githubusercontent.com/perpspread/awesome-funding-rate-arbitrage/main/data/major-benchmarks.csv")
