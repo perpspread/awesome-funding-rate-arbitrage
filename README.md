@@ -107,8 +107,8 @@ Rolling monthly historical daily snapshots are archived openly under [`data/dail
 ## Live Daily Snapshot
 
 <!-- AUTO-SNAPSHOT:START -->
-> **Last Automated Snapshot (UTC)**: `2026-12-16T03:31:28.691Z` · **Fee Baseline**: Standard VIP 0 (0% rebate default) · **Reference Size**: $10,000 total ($5,000/leg)
-> **Market Pulse**: 646 cross-venue symbols (3142 legs) · 80.4% positive funding · BTC avg `0.12%` · ETH avg `5.37%` · SOL avg `6.90%` · Liquid executable pairs: **85** (median APR `21.12%`, median breakeven `5.0d`)
+> **Last Automated Snapshot (UTC)**: `2026-12-16T18:42:22.746Z` · **Fee Baseline**: Standard VIP 0 (0% rebate default) · **Reference Size**: $10,000 total ($5,000/leg)
+> **Market Pulse**: 597 cross-venue symbols (2986 legs) · 76.6% positive funding · BTC avg `7.96%` · ETH avg `2.46%` · SOL avg `9.62%` · Liquid executable pairs: **67** (median APR `20.34%`, median breakeven `4.6d`)
 
 ### 1. Major Liquid Benchmarks (BTC, ETH, SOL & Mega-Cap Perpetuals)
 
@@ -116,14 +116,14 @@ _Deep-book benchmark pairs evaluated on neutral Standard VIP 0 taker fees + esti
 
 | Symbol | Long → Short | Cadence | Spread APR | 24h Avg APR | Entry Basis | Est. Slippage | VIP 0 Breakeven | Min 24h Leg Vol | Quality |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
-| [**BTC**](https://perpspread.com/funding/btc) | Hyperliquid → Binance | 1h / 8h* | 11.0% | 13.3% | -0.004% | 2 bps | 7.6d | $4.17B | `solid` |
-| [**ETH**](https://perpspread.com/funding/eth) | Bitget → Hyperliquid | 8h / 1h* | 17.6% | 18.3% | 0.039% | 2 bps | 5.2d | $900.2M | `solid` |
-| [**SOL**](https://perpspread.com/funding/sol) | Binance → Hyperliquid | 8h / 1h* | 7.5% | 10.6% | 0.023% | 2 bps | 11.1d | $217.8M | `solid` |
-| [**HYPE**](https://perpspread.com/funding/hype) | Bybit → Hyperliquid | 8h / 1h* | 14.2% | 13.1% | -0.070% | 2 bps | 6.2d | $231.4M | `solid` |
-| [**XRP**](https://perpspread.com/funding/xrp) | Bitget → Hyperliquid | 8h / 1h* | 16.5% | 15.3% | 0.042% | 2 bps | 5.5d | $87.8M | `solid` |
-| [**BNB**](https://perpspread.com/funding/bnb) | Binance → Hyperliquid | 8h / 1h* | 10.9% | 8.1% | -0.070% | 4 bps | 9.0d | $17.5M | `solid` |
-| [**SUI**](https://perpspread.com/funding/sui) | Bybit → Hyperliquid | 8h / 1h* | 34.6% | 21.6% | 0.054% | 10 bps | 4.2d | $4.5M | `solid` |
-| [**DOGE**](https://perpspread.com/funding/doge) | Gate.io → Aster | 8h / 8h | 8.4% | 12.5% | 0.045% | 4 bps | 10.8d | $20.4M | `solid` |
+| [**BTC**](https://perpspread.com/funding/btc) | Bitget → Aster | 8h / 8h | 8.8% | 12.0% | -0.026% | 2 bps | 9.6d | $711.8M | `solid` |
+| [**ETH**](https://perpspread.com/funding/eth) | Bybit → Hyperliquid | 8h / 1h* | 13.7% | 13.7% | 0.019% | 2 bps | 6.4d | $767.5M | `solid` |
+| [**SOL**](https://perpspread.com/funding/sol) | Bitget → Hyperliquid | 8h / 1h* | 3.8% | 9.7% | 0.000% | 2 bps | 23.8d | $123.4M | `solid` |
+| [**HYPE**](https://perpspread.com/funding/hype) | Bybit → Aster | 8h / 4h* | 26.2% | 17.2% | 0.078% | 2 bps | 3.1d | $28.1M | `cash_cow` |
+| [**XRP**](https://perpspread.com/funding/xrp) | Hyperliquid → Gate.io | 1h / 8h* | 9.4% | 14.2% | 0.000% | 2 bps | 8.9d | $44.6M | `solid` |
+| [**BNB**](https://perpspread.com/funding/bnb) | Binance → Aster | 8h / 8h | 22.4% | 11.5% | 0.036% | 4 bps | 4.1d | $10.4M | `solid` |
+| [**SUI**](https://perpspread.com/funding/sui) | Hyperliquid → Gate.io | 1h / 8h* | 25.3% | 30.2% | 0.042% | 10 bps | 5.6d | $3.4M | `solid` |
+| [**DOGE**](https://perpspread.com/funding/doge) | Bybit → Binance | 8h / 8h | 14.8% | 16.1% | 0.027% | 2 bps | 6.2d | $59.0M | `solid` |
 
 ### 2. Top 15 Executable Liquid Spreads (Min 24h Leg Vol >= $5M, Sorted by Liquidity Depth)
 
@@ -131,17 +131,21 @@ _Filtered to pairs clearing Standard VIP 0 taker + estimated L2 slippage frictio
 
 | # | Symbol | Long → Short | Cadence | Min 24h Leg Vol | Spread APR | Friction (Leg) | Est. Breakeven | 7D Scenario ($10k) |
 |---:|---|---|---|---:|---:|---:|---:|---:|
-| 1 | [**EDEN**](https://perpspread.com/funding/eden) | OKX → Bybit | 1h / 1h | **$164.5M** | 75.6% | 25 bps | 29.0h | $59.96 |
-| 2 | [**FIGHT**](https://perpspread.com/funding/fight) | Bybit → Binance | 4h / 4h | **$28.9M** | 70.3% | 25 bps | 31.2h | $54.89 |
-| 3 | [**FRAX**](https://perpspread.com/funding/frax) | Bitget → Binance | 4h / 4h | **$28.4M** | 139.1% | 26 bps | 16.4h | $120.35 |
-| 4 | [**STRK**](https://perpspread.com/funding/strk) | OKX → Hyperliquid | 4h / 1h* | **$23.0M** | 88.9% | 27 bps | 26.6h | $71.72 |
-| 5 | [**POWER**](https://perpspread.com/funding/power) | Bybit → Binance | 4h / 4h | **$21.4M** | 84.3% | 29 bps | 30.1h | $66.32 |
-| 6 | [**PIEVERSE**](https://perpspread.com/funding/pieverse) | Gate.io → Binance | 8h / 4h* | **$13.0M** | 52.7% | 28 bps | 46.5h | $36.53 |
-| 7 | [**CAP**](https://perpspread.com/funding/cap) | OKX → Binance | 4h / 4h | **$12.3M** | 62.7% | 28 bps | 39.1h | $46.12 |
-| 8 | [**ARK**](https://perpspread.com/funding/ark) | Gate.io → Bitget | 1h / 1h | **$7.5M** | 937.1% | 30 bps | 2.8h | $883.55 |
-| 9 | [**SAMSUNG**](https://perpspread.com/funding/samsung) | Bybit → Bitget | 8h / 4h* | **$7.1M** | 72.2% | 31 bps | 37.6h | $53.75 |
-| 10 | [**TIA**](https://perpspread.com/funding/tia) | OKX → Gate.io | 4h / 4h | **$5.7M** | 44.1% | 28 bps | 55.7h | $28.26 |
-| 11 | [**SKYAI**](https://perpspread.com/funding/skyai) | Binance → Aster | 4h / 4h | **$5.2M** | 170.2% | 25 bps | 12.9h | $150.73 |
+| 1 | [**CLO**](https://perpspread.com/funding/clo) | Bybit → Binance | 4h / 4h | **$48.1M** | 187.0% | 25 bps | 11.7h | $166.85 |
+| 2 | [**POWER**](https://perpspread.com/funding/power) | Bybit → Bitget | 4h / 4h | **$40.8M** | 26.7% | 27 bps | 88.5h | $12.12 |
+| 3 | [**EDEN**](https://perpspread.com/funding/eden) | Bybit → Gate.io | 1h / 1h | **$35.8M** | 116.1% | 25 bps | 18.9h | $98.78 |
+| 4 | [**HYPE**](https://perpspread.com/funding/hype) | Bybit → Aster | 8h / 4h* | **$28.1M** | 26.2% | 22 bps | 73.5h | $14.13 |
+| 5 | [**FIGHT**](https://perpspread.com/funding/fight) | Bybit → Binance | 4h / 4h | **$26.7M** | 40.4% | 25 bps | 54.2h | $26.27 |
+| 6 | [**PIEVERSE**](https://perpspread.com/funding/pieverse) | Gate.io → Binance | 8h / 4h* | **$16.8M** | 60.7% | 28 bps | 40.4h | $44.24 |
+| 7 | [**BTW**](https://perpspread.com/funding/btw) | OKX → Gate.io | 4h / 4h | **$15.0M** | 344.7% | 28 bps | 7.1h | $316.50 |
+| 8 | [**TRUTH**](https://perpspread.com/funding/truth) | OKX → Bybit | 4h / 4h | **$11.6M** | 210.9% | 29 bps | 12.0h | $187.72 |
+| 9 | [**IMX**](https://perpspread.com/funding/imx) | OKX → Bybit | 4h / 4h | **$10.4M** | 263.0% | 29 bps | 9.7h | $237.66 |
+| 10 | [**STRK**](https://perpspread.com/funding/strk) | Hyperliquid → Bybit | 1h / 4h* | **$10.1M** | 45.8% | 28 bps | 53.5h | $29.92 |
+| 11 | [**MEME**](https://perpspread.com/funding/meme) | Bybit → OKX | 1h / 4h* | **$9.8M** | 220.0% | 29 bps | 11.5h | $196.49 |
+| 12 | [**TRUMP**](https://perpspread.com/funding/trump) | Bitget → Gate.io | 4h / 4h | **$9.7M** | 23.4% | 30 bps | 112.1h | $7.47 |
+| 13 | [**INJ**](https://perpspread.com/funding/inj) | Gate.io → OKX | 8h / 8h | **$6.8M** | 28.9% | 28 bps | 85.0h | $13.68 |
+| 14 | [**BASED**](https://perpspread.com/funding/based) | Gate.io → Bitget | 4h / 4h | **$6.8M** | 133.9% | 30 bps | 19.6h | $113.37 |
+| 15 | [**TIA**](https://perpspread.com/funding/tia) | Gate.io → Bybit | 4h / 4h | **$6.8M** | 30.2% | 29 bps | 84.2h | $14.42 |
 
 _`*` Cross-cadence pair (long and short legs settle on different funding intervals). Full qualifying dataset (`>= $1M` leg volume): [`data/latest-funding-spreads.csv`](data/latest-funding-spreads.csv)._
 
@@ -149,13 +153,13 @@ _`*` Cross-cadence pair (long and short legs settle on different funding interva
 
 | Venue | Type | Active Contracts | Median APR | Positive Legs | 24h Volume | Dominant Cadence | Major 8h Cliffs (UTC) |
 |---|---|---:|---:|---:|---:|---|---|
-| **OKX** | CEX | 339 | 10.95% | 71.7% | $22.26B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
-| **Binance** | CEX | 584 | 10.95% | 82.4% | $45.79B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
-| **Bybit** | CEX | 546 | 10.95% | 80.4% | $13.31B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
-| **Bitget** | CEX | 524 | 10.95% | 83.2% | $7.45B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
-| **Gate.io** | CEX | 538 | 10.95% | 79.9% | $12.79B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
-| **Hyperliquid** | DEX | 178 | 10.95% | 73.6% | $6.35B | 1h | Hourly (every :00 UTC) |
-| **Aster** | DEX | 433 | 10.95% | 84.3% | $1.60B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
+| **OKX** | CEX | 307 | 9.08% | 64.2% | $19.96B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
+| **Binance** | CEX | 551 | 10.95% | 75.3% | $42.88B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
+| **Bybit** | CEX | 508 | 10.95% | 84.4% | $12.32B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
+| **Bitget** | CEX | 488 | 10.95% | 80.7% | $6.69B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
+| **Gate.io** | CEX | 527 | 10.95% | 74.0% | $12.76B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
+| **Hyperliquid** | DEX | 177 | 10.95% | 75.7% | $5.37B | 1h | Hourly (every :00 UTC) |
+| **Aster** | DEX | 428 | 10.95% | 76.4% | $1.40B | 4h | 00:00 / 08:00 / 16:00 (plus 4h/1h contracts) |
 <!-- AUTO-SNAPSHOT:END -->
 
 ---
