@@ -1,9 +1,9 @@
 snapshot_utc,symbol,long_venue,short_venue,long_apr_pct,short_apr_pct,spread_apr_pct,avg_apr_24h_pct,long_interval_h,short_interval_h,same_interval,entry_basis_pct,est_slippage_bps,breakeven_days,min_vol_24h_usd,quality_tag,audit_url
-2026-12-17T14:54:59.958Z,BTC,Bitget,Hyperliquid,0.88,10.74,9.86,7.21,8,1,false,0.0207,2.0,9.25,3236707022,solid,https://perpspread.com/funding/btc
-2026-12-17T14:54:59.958Z,ETH,Gate.io,Aster,8.67,10.95,2.28,9.81,8,8,true,-0.0203,2.0,33.65,395991055,solid,https://perpspread.com/funding/eth
-2026-12-17T14:54:59.958Z,SOL,Bitget,Binance,0.44,10.15,9.71,8.63,8,8,true,0.0128,2.0,9.77,136895367,solid,https://perpspread.com/funding/sol
-2026-12-17T14:54:59.958Z,HYPE,Gate.io,Aster,6.33,10.95,4.62,9.66,4,4,true,0.0142,2.0,16.59,27584236,solid,https://perpspread.com/funding/hype
-2026-12-17T14:54:59.958Z,XRP,Gate.io,Aster,9.47,10.95,1.48,8.22,8,8,true,0.0606,2.0,51.85,25932816,solid,https://perpspread.com/funding/xrp
-2026-12-17T14:54:59.958Z,BNB,Binance,Aster,0.00,16.79,16.79,20.69,8,8,true,0.0208,4.0,5.44,11026134,solid,https://perpspread.com/funding/bnb
-2026-12-17T14:54:59.958Z,SUI,Gate.io,Aster,-2.12,10.95,13.07,26.10,8,8,true,-0.0880,25.0,18.70,292831,low_liq,https://perpspread.com/funding/sui
-2026-12-17T14:54:59.958Z,DOGE,OKX,Aster,10.95,10.95,0.00,9.23,8,8,true,0.0791,4.0,N/A,17796703,solid,https://perpspread.com/funding/doge
+2026-12-18T14:46:05.692Z,BTC,Bybit,Hyperliquid,3.90,10.95,7.05,9.20,8,1,false,-0.0785,2.0,12.42,3765998150,solid,https://perpspread.com/funding/btc
+2026-12-18T14:46:05.692Z,ETH,OKX,Aster,-0.05,10.95,11.00,9.61,8,8,true,-0.0631,2.0,6.97,517496248,solid,https://perpspread.com/funding/eth
+2026-12-18T14:46:05.692Z,SOL,Bybit,Hyperliquid,-12.30,10.95,23.25,9.10,8,1,false,-0.0839,2.0,3.77,170961028,cash_cow,https://perpspread.com/funding/sol
+2026-12-18T14:46:05.692Z,HYPE,OKX,Aster,-4.20,10.95,15.15,16.25,8,4,false,-0.0309,4.0,6.02,20787006,solid,https://perpspread.com/funding/hype
+2026-12-18T14:46:05.692Z,XRP,OKX,Aster,4.85,10.95,6.10,5.28,8,8,true,-0.0759,2.0,12.56,31321088,solid,https://perpspread.com/funding/xrp
+2026-12-18T14:46:05.692Z,BNB,Hyperliquid,Gate.io,-3.80,10.95,14.75,15.13,1,8,false,0.0205,10.0,9.65,4196208,solid,https://perpspread.com/funding/bnb
+2026-12-18T14:46:05.692Z,SUI,OKX,Aster,10.83,10.95,0.12,N/A,8,8,true,-0.0256,25.0,2056.36,244973,low_liq,https://perpspread.com/funding/sui
+2026-12-18T14:46:05.692Z,DOGE,Gate.io,Aster,0.31,10.95,10.64,2.94,8,8,true,-0.0095,4.0,8.57,15940942,solid,https://perpspread.com/funding/doge
