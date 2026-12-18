@@ -1,4 +1,6 @@
 # Awesome Funding Rate Arbitrage & 7-Venue Open Dataset (Live + 90-Day Settled Backtest)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-perpspread-awesome-funding-rate-arbitrage-c2c6f841/badge.svg)](https://www.tensorblock.co/mcp/servers/github-perpspread-awesome-funding-rate-arbitrage-c2c6f841)
+
 
 [![Daily Snapshot](https://github.com/perpspread/awesome-funding-rate-arbitrage/actions/workflows/daily-funding-update.yml/badge.svg)](https://github.com/perpspread/awesome-funding-rate-arbitrage/actions/workflows/daily-funding-update.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
